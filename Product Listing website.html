@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Listing website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin: 20px;
+            color: #333;
+            background-color: rgb(19, 190, 238);
+        }
+
+        .filter {
+            margin: 15px;
+        }
+
+        .filter select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .product-card {
+            width: 300px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .product-card h2 {
+            margin: 15px 0 5px;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .product-card p {
+            margin: 5px 0;
+            font-size: 16px;
+            color: #666;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            width: 300px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Product Listing</h1>
+
+    <!-- Filter -->
+    <div class="filter">
+        <label>Filter by Owner: </label>
+        <select id="ownerFilter" onchange="applyFilter()">
+            <option value="all">All</option>
+            <option value="Alice">Alice</option>
+            <option value="Bob">Bob</option>
+            <option value="Charlie">Charlie</option>
+        </select>
+    </div>
+
+    <!-- Product Card -->
+    <div class="product-card" id="productCard">
+        <img id="productImage" src="" alt="Product">
+        <h2 id="productTitle"></h2>
+        <p id="productOwner"></p>
+        <p id="productPrice"></p>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+        <button onclick="prevProduct()">⬅ Previous</button>
+        <button onclick="nextProduct()">Next ➡</button>
+    </div>
+
+
+    <script>
+        // Product Data 
+        const products = [
+            { title: "Laptop", owner: "Alice", price: "$1200", image: "laptop.jpg" },
+            { title: "Headphones", owner: "Bob", price: "$150", image: "Headphone.jpg" },
+            { title: "Smartphone", owner: "Charlie", price: "$800", image: "Smartphone.jpg" },
+            { title: "Camera", owner: "Alice", price: "$500", image: "Camera.jpg" },
+            { title: "Watch", owner: "Bob", price: "$250", image: "Watch.jpg" }
+        ];
+
+        let currentIndex = 0;
+        let filteredProducts = [...products];
+
+        function showProduct(index) {
+            if (filteredProducts.length === 0) {
+                document.getElementById("productCard").innerHTML = "<p>No products found!</p>";
+                return;
+            }
+            const product = filteredProducts[index];
+            document.getElementById("productImage").src = product.image;
+            document.getElementById("productTitle").textContent = product.title;
+            document.getElementById("productOwner").textContent = "Owner: " + product.owner;
+            document.getElementById("productPrice").textContent = "Price: " + product.price;
+        }
+
+        function nextProduct() {
+            if (filteredProducts.length > 0) {
+                currentIndex = (currentIndex + 1) % filteredProducts.length;
+                showProduct(currentIndex);
+            }
+        }
+
+        function prevProduct() {
+            if (filteredProducts.length > 0) {
+                currentIndex = (currentIndex - 1 + filteredProducts.length) % filteredProducts.length;
+                showProduct(currentIndex);
+            }
+        }
+
+        function applyFilter() {
+            const filterValue = document.getElementById("ownerFilter").value;
+            filteredProducts = (filterValue === "all")
+                ? [...products]
+                : products.filter(p => p.owner === filterValue);
+            currentIndex = 0;
+            showProduct(currentIndex);
+        }
+
+        // Initialize first product
+        showProduct(currentIndex);
+
+    </script>
+</body>
+
+</html>
